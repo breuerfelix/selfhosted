@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ghost
-          image: ghost:5.130.6-alpine@sha256:a0506f3f05f5bdc6c950c5113cdcdb1e1f96fbf15f6dc0a39fc093c25348bdb5
+          image: ghost:6.81.2-alpine@sha256:f95d7870fe68a6f3724f63d54358323501e0a733b408b6980d354025dfe5fff3
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
