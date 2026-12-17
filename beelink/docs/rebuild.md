@@ -43,7 +43,7 @@ The kubeconfig grants cluster-admin access; keep it private and out of Git. No p
 
 Before enabling the root Flux sync, restore every required directory from the [storage table](../README.md), preserving numeric ownership. Restore full trees while applications are stopped. SQLite databases require consistent snapshots or copies made with their writer stopped. Verify databases and application files before continuing. For an existing data disk, verify its retained contents and ownership instead of overwriting them.
 
-Nanobot needs its mutable `config.json`, workspace, sessions, databases, and authentication files. Papra needs its database and documents. Grafana needs its database, dashboards, plugins, and encryption settings. Loki and VictoriaMetrics need their full storage trees. Credentials on these volumes are not reconstructed from Git.
+Nanobot needs its mutable `config.json`, workspace, sessions, databases, and authentication files. Hermes needs the full `/data/hermes` tree, including sessions, memories, skills, installed user tools, and credentials. Papra needs its database and documents. Grafana needs its database, dashboards, plugins, and encryption settings. Loki and VictoriaMetrics need their full storage trees. Credentials on these volumes are not reconstructed from Git.
 
 On a fresh cluster, PV/PVC objects bind by their declared names. A retained PV in `Released` state on an existing cluster needs deliberate rebinding after verifying its path and intended claim. Do not delete data to repair a binding.
 

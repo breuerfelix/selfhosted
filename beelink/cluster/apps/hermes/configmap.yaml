@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hermes-config
+  namespace: hermes
+data:
+  config.yaml: |
+    model:
+      provider: custom:openrouter
+      default: ~deepseek/deepseek-flash-latest
+
+    # OpenRouter ZDR and data-collection routing only reach the request through extra_body;
+    # Hermes provider_routing does not forward zdr yet.
+    providers:
+      openrouter:
+        api: https://openrouter.ai/api/v1
+        key_env: OPENROUTER_API_KEY
+        transport: chat_completions
+        catalog_provider: openrouter
+        extra_body:
+          provider:
+            zdr: true
+            data_collection: deny
+
+    webapp:
+      enabled: true
+      host: 0.0.0.0
+      port: 9120
+      public_url: https://hermes.vulture-skink.ts.net
+
+    dashboard:
+      trusted_proxies:
+        - 10.42.0.0/16
