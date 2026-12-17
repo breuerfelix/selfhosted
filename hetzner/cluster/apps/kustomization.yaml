@@ -8,5 +8,4 @@ resources:
   - ./redirect
   - ./noobgallery
   - ./screeps
-  - ./phoenix
   - ./kosync
