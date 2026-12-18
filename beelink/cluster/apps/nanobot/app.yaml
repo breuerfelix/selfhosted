@@ -23,7 +23,7 @@ spec:
       containers:
         - name: nanobot
           # Built from NANOBOT_REF in .github/workflows/build-nanobot.yml.
-          image: ghcr.io/breuerfelix/nanobot:latest@sha256:2d46f3fd934c4b6d64462d3bf8d23e8b2f12e6b531127d9975a46d1246d60f04
+          image: ghcr.io/breuerfelix/nanobot:latest@sha256:b1f690142795fe16261b63fcb35a47e2915aff4255617cc16c4c09d4a759d07e
           imagePullPolicy: IfNotPresent
           args: [gateway]
           env:
