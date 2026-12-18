@@ -7,6 +7,7 @@ a restic password. Each writes to its own repository under its cluster name.
 | Cluster | Namespace | Backed-up Deployments |
 | --- | --- | --- |
 | beelink | nanobot | nanobot |
+| beelink | hermes | hermes |
 | beelink | papra | papra |
 | hetzner | apps | ghost, fathom, kosync |
 

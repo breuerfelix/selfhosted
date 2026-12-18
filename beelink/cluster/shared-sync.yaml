@@ -30,4 +30,5 @@ spec:
           RESTIC_HOST: beelink
           APPS: |
             nanobot/nanobot
+            hermes/hermes
             papra/papra

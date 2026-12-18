@@ -1,0 +1,32 @@
+# Capacity is a binding declaration, not a quota on this shared SSD.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-data
+spec:
+  capacity:
+    storage: 20Gi
+  volumeMode: Filesystem
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: hermes
+    name: hermes-data
+  hostPath:
+    path: /data/hermes
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hermes-data
+  namespace: hermes
+spec:
+  accessModes: [ReadWriteOnce]
+  volumeMode: Filesystem
+  storageClassName: ""
+  volumeName: hermes-data
+  resources:
+    requests:
+      storage: 20Gi
