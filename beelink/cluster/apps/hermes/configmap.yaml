@@ -6,21 +6,11 @@ metadata:
 data:
   config.yaml: |
     model:
-      provider: custom:openrouter
+      provider: openrouter
       default: ~deepseek/deepseek-flash-latest
 
-    # OpenRouter ZDR and data-collection routing only reach the request through extra_body;
-    # Hermes provider_routing does not forward zdr yet.
-    providers:
-      openrouter:
-        api: https://openrouter.ai/api/v1
-        key_env: OPENROUTER_API_KEY
-        transport: chat_completions
-        catalog_provider: openrouter
-        extra_body:
-          provider:
-            zdr: true
-            data_collection: deny
+    provider_routing:
+      data_collection: deny
 
     webapp:
       enabled: true
