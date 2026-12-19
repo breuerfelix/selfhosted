@@ -4,6 +4,7 @@ resources:
   - ./nanobot
   - ./hermes
   - ./papra
+  - ./paperless
   - ./monitoring
   - ./screeps-agent
   - ./room-planner
