@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: hermes-managed-env
+    namespace: hermes
+type: Opaque
+stringData:
+    env: ENC[AES256_GCM,data:RqROEq7PfrdDyyT/ZJ7lJ9BtEocIPtSnjEXyz6YKaXDNzcZ5kSv8Eq8AYmiCkYh4BKfUrvo=,iv:OuOsXWWxBAGjPPSxMQGuBmG5QmyjaPP52ZPHQV3hJd4=,tag:KFB0+3dGH0IfOuBW36YJZg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBCNHpuRHhRR3lXZGRwQlVI
+            WEZUUkNrdXFlbFJMOHR1NXV2bjF6c3VZQm1rCjBWQ3JzdWRCdTdBQldaekxnSWNj
+            YTROSEQwNGJwRXVJOG16TkVZUDIwcEkKLS0tIEpPNnVsK3c0VWpjTzhJZFdtczZ3
+            eGROS054dkhubHhlQ05MZXNWdWozdU0KboIgsSDelqn/chRZ+Lp6tJqgv0rorOak
+            oF6S+GNTWwM33x4HY6nryP+QbNT/TxqMCpWMK7bWaDTtHcL52yHJVQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age17vfeatyacqy9ya9symdcxna5auw78atyw424lfgws6zyf2js4dwqpdmc9w
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-19T12:53:04Z"
+    mac: ENC[AES256_GCM,data:Wu+MRkPyJw/UuqGWKuirB9fdTQ5D6JaOzlff3R1d2EHSLNusX4Yr6vPP3xc3NJS9UUlHgOUwGO7xpmL0pZ/3xknG21wCWI9O8tG39uqL+35g460wvSVL0c5XFOBiQ2msRSF9UPC6vlbxKxINrjDMBpFLq+QyNxkjnm7xkx7j+Wc=,iv:8rJWo7JK1iob0Gi4z1BGmkiDULJnk4fjTdpBhqIC9TQ=,tag:UMFCexAwLAhMIVk1WVAGkg==,type:str]
+    version: 3.13.3

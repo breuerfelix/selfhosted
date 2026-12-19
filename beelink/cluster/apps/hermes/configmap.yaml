@@ -21,3 +21,6 @@ data:
     dashboard:
       trusted_proxies:
         - 10.42.0.0/16
+
+    web:
+      search_backend: brave-free

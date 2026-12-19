@@ -7,3 +7,4 @@ resources:
   - configmap.yaml
   - ingress.yaml
   - env.sops.yaml
+  - managed-env.sops.yaml
