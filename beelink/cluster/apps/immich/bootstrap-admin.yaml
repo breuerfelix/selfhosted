@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: immich-bootstrap-admin-script
+  namespace: immich
+data:
+  bootstrap.js: |
+    const baseUrl = process.env.IMMICH_URL || 'http://immich';
+    const body = JSON.stringify({
+      email: process.env.ADMIN_EMAIL,
+      password: process.env.ADMIN_PASSWORD,
+      name: process.env.ADMIN_NAME,
+    });
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    (async () => {
+      for (;;) {
+        try {
+          const response = await fetch(`${baseUrl}/api/server/ping`, { signal: AbortSignal.timeout(5000) });
+          if (response.ok) {
+            break;
+          }
+        } catch {}
+        await sleep(2000);
+      }
+
+      const response = await fetch(`${baseUrl}/auth/admin-sign-up`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body,
+      });
+      const responseBody = await response.text();
+      if (response.status === 201) {
+        console.log('created Immich admin');
+        return;
+      }
+      if (response.status === 400 && responseBody.includes('Admin setup is not available')) {
+        console.log('Immich admin already configured');
+        return;
+      }
+      console.error(`admin bootstrap failed: ${response.status} ${responseBody}`);
+      process.exitCode = 1;
+    })();
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: immich-bootstrap-admin
+  namespace: immich
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+      containers:
+        - name: bootstrap
+          image: ghcr.io/immich-app/immich-server:v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
+          imagePullPolicy: IfNotPresent
+          command: [node, /scripts/bootstrap.js]
+          env:
+            - name: ADMIN_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: immich-env
+                  key: ADMIN_EMAIL
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: immich-env
+                  key: ADMIN_PASSWORD
+            - name: ADMIN_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: immich-env
+                  key: ADMIN_NAME
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: script
+          configMap:
+            name: immich-bootstrap-admin-script
