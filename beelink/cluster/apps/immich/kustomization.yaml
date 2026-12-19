@@ -5,5 +5,4 @@ resources:
   - storage.yaml
   - app.yaml
   - env.sops.yaml
-  - bootstrap-admin.yaml
   - ingress.yaml
