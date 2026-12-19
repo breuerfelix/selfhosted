@@ -5,6 +5,7 @@ resources:
   - ./hermes
   - ./papra
   - ./paperless
+  - ./immich
   - ./monitoring
   - ./screeps-agent
   - ./room-planner
