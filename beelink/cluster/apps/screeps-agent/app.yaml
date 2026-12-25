@@ -21,7 +21,7 @@ spec:
       containers:
         - name: agent
           # Pinned application image.
-          image: ghcr.io/breuerfelix/screeps-agent:latest@sha256:d92a81e0f3e59b6a9ab6be88c4736c65d058c0000b8f919661da09cc52925559
+          image: ghcr.io/breuerfelix/screeps-agent:latest@sha256:3038aa4441e709e45cbd4b4e1b17a8d01637b7e52f7ad6fc5d194d838d6a0e46
           imagePullPolicy: IfNotPresent
           command: [node, agent.js]
           envFrom:
@@ -65,7 +65,7 @@ spec:
       containers:
         - name: agent
           # Pinned application image.
-          image: ghcr.io/breuerfelix/screeps-agent:latest@sha256:d92a81e0f3e59b6a9ab6be88c4736c65d058c0000b8f919661da09cc52925559
+          image: ghcr.io/breuerfelix/screeps-agent:latest@sha256:3038aa4441e709e45cbd4b4e1b17a8d01637b7e52f7ad6fc5d194d838d6a0e46
           imagePullPolicy: IfNotPresent
           command: [node, agent.js]
           envFrom:
